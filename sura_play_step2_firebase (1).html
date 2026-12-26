@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0e" />
+  <meta name="description" content="SURA PLAY — Your Battle. Your Glory. Free Fire MAX community tournaments." />
+  <title>SURA PLAY | Your Battle. Your Glory.</title>
+  <style>
+    :root {
+      --bg: #09090c;
+      --panel: #131318;
+      --panel-2: #1a1a21;
+      --red: #f12b35;
+      --red-dark: #a9101b;
+      --text: #f5f5f7;
+      --muted: #a3a3ad;
+      --line: rgba(255,255,255,.09);
+      --green: #49d68b;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 80% 0%, rgba(241,43,53,.15), transparent 34rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px);
+      background: rgba(9,9,12,.88); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 950; letter-spacing: 1.5px; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px;
+      background: linear-gradient(145deg, #ff535b, #a9000d); box-shadow: 0 7px 24px rgba(241,43,53,.28);
+      font-size: 19px; font-style: italic;
+    }
+    .brand span:last-child { font-size: 18px; }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: white; }
+    .nav-cta, .primary-btn {
+      border: 0; color: white; font-weight: 800; border-radius: 11px;
+      background: linear-gradient(135deg, #ff414b, #c70e1a); padding: 12px 17px;
+      box-shadow: 0 8px 24px rgba(241,43,53,.2);
+    }
+    .nav-cta:hover, .primary-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .hero { padding: 78px 0 58px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #ff747b; background: rgba(241,43,53,.1); border: 1px solid rgba(241,43,53,.25); border-radius: 999px; padding: 7px 12px; font-size: 11px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; }
+    .pulse { width: 7px; height: 7px; background: #ff424c; border-radius: 50%; box-shadow: 0 0 12px #ff424c; }
+    h1 { margin: 20px 0 12px; font-size: clamp(44px, 7vw, 76px); line-height: .98; letter-spacing: -3px; font-weight: 1000; }
+    h1 span { color: var(--red); text-shadow: 0 0 34px rgba(241,43,53,.2); }
+    .hero-copy { max-width: 560px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 27px; }
+    .secondary-btn { color: white; background: #1a1a21; border: 1px solid var(--line); border-radius: 11px; padding: 12px 17px; font-weight: 750; }
+    .hero-art {
+      min-height: 330px; position: relative; overflow: hidden; border-radius: 28px; border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(145deg, rgba(241,43,53,.26), rgba(30,20,25,.7) 45%, #101015),
+        repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.025) 19px 20px);
+      display: grid; place-items: center; isolation: isolate;
+    }
+    .hero-art:before, .hero-art:after { content:""; position:absolute; width:260px; height:260px; border:1px solid rgba(255,90,98,.22); transform: rotate(35deg); }
+    .hero-art:after { width:190px; height:190px; }
+    .art-logo { z-index: 1; text-align: center; transform: skew(-7deg); }
+    .art-logo strong { display:block; font-size: clamp(44px, 6vw, 65px); font-weight: 1000; letter-spacing: -3px; text-shadow: 0 8px 30px #000; }
+    .art-logo strong span { color: var(--red); }
+    .art-logo small { color: #e5b4b7; letter-spacing: 4px; font-weight: 900; font-size: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 8px 0 58px; }
+    .stat { background: rgba(19,19,24,.8); border: 1px solid var(--line); border-radius: 14px; padding: 17px; }
+    .stat strong { display:block; font-size: 23px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    section { padding: 28px 0 54px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:18px; margin-bottom:20px; }
+    .section-kicker { color: var(--red); font-size: 11px; font-weight: 900; letter-spacing: 1.8px; text-transform: uppercase; }
+    h2 { margin: 5px 0 0; font-size: clamp(26px,4vw,36px); letter-spacing: -1px; }
+    .section-sub { color: var(--muted); font-size: 14px; margin: 7px 0 0; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+    .filter {
+      border: 1px solid var(--line); background: #15151b; color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 750;
+    }
+    .filter.active { background: rgba(241,43,53,.15); border-color: rgba(241,43,53,.55); color: white; }
+    .tournament-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:16px; }
+    .tour-card { background: linear-gradient(160deg,#19191f,#111116); border:1px solid var(--line); border-radius: var(--radius); overflow:hidden; }
+    .tour-banner { min-height:112px; padding:17px; display:flex; justify-content:space-between; align-items:start; background: radial-gradient(circle at 80% 20%,rgba(255,64,75,.3),transparent 45%), linear-gradient(120deg,#351217,#171319); }
+    .mode-tag { background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.15); border-radius:7px; padding:5px 8px; font-size:10px; font-weight:900; letter-spacing:.7px; }
+    .status { color:var(--green); font-size:11px; font-weight:900; text-transform:uppercase; }
+    .tour-body { padding:17px; }
+    .tour-body h3 { margin:0 0 5px; font-size:18px; }
+    .tour-body p { margin:0; color:var(--muted); font-size:12px; }
+    .tour-meta { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:17px 0; padding:13px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .tour-meta span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.7px; }
+    .tour-meta strong { font-size:14px; }
+    .tour-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .slots { color:var(--muted); font-size:11px; }
+    .join-btn { border:0; border-radius:9px; padding:9px 13px; color:white; background:var(--red-dark); font-size:12px; font-weight:850; }
+    .join-btn:hover { background:var(--red); }
+    .empty { display:none; color:var(--muted); text-align:center; padding:28px; border:1px dashed var(--line); border-radius:14px; }
+    .how-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .how-card { background:var(--panel); border:1px solid var(--line); padding:20px; border-radius:15px; }
+    .step-no { width:32px;height:32px;display:grid;place-items:center;background:rgba(241,43,53,.15);color:#ff747b;border-radius:9px;font-weight:900; }
+    .how-card h3 { margin:14px 0 5px; font-size:16px; }
+    .how-card p { margin:0; color:var(--muted); font-size:13px; }
+    .notice { margin: 8px 0 48px; padding:16px 18px; border:1px solid rgba(241,43,53,.25); background:rgba(241,43,53,.07); border-radius:13px; color:#d7c2c4; font-size:12px; }
+    footer { border-top:1px solid var(--line); padding:25px 0 35px; color:var(--muted); font-size:12px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .modal-backdrop { display:none; position:fixed; inset:0; z-index:30; background:rgba(0,0,0,.75); padding:18px; align-items:center; justify-content:center; }
+    .modal-backdrop.show { display:flex; }
+    .modal { width:min(440px,100%); background:#17171e; border:1px solid var(--line); border-radius:18px; padding:23px; box-shadow:0 25px 80px #000; }
+    .modal h3 { margin:0 0 8px; font-size:22px; }
+    .modal p { color:var(--muted); font-size:13px; }
+    .modal label { display:block; margin:14px 0 6px; color:#ddd; font-size:12px; font-weight:750; }
+    .modal input { width:100%; background:#0d0d12; color:white; border:1px solid var(--line); border-radius:9px; padding:12px; outline:none; }
+    .modal input:focus { border-color:var(--red); }
+    .modal-actions { display:flex; gap:9px; margin-top:18px; }
+    .modal-actions button { flex:1; }
+    .close-btn { border:1px solid var(--line); background:#22222a; color:white; border-radius:9px; padding:11px; font-weight:750; }
+    .toast { position:fixed; z-index:40; left:50%; bottom:22px; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#202027; color:white; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:13px; transition:.25s; width:max-content; max-width:calc(100% - 30px); }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:800px) {
+      .hero { grid-template-columns:1fr; padding-top:52px; }
+      .hero-art { min-height:240px; }
+      .tournament-grid { grid-template-columns:repeat(2,1fr); }
+      .nav-links { gap:13px; }
+    }
+    @media (max-width:560px) {
+      .container { width:min(100% - 28px,1120px); }
+      .nav { min-height:64px; }
+      .nav-links { display:none; }
+      .nav-cta { padding:10px 12px; font-size:12px; }
+      .hero { padding:45px 0 35px; gap:24px; }
+      h1 { letter-spacing:-2px; }
+      .hero-copy { font-size:15px; }
+      .hero-art { min-height:190px; border-radius:20px; }
+      .stats { gap:8px; margin-bottom:35px; }
+      .stat { padding:12px 9px; }
+      .stat strong { font-size:19px; }
+      .stat span { font-size:10px; }
+      section { padding-bottom:38px; }
+      .section-head { align-items:start; flex-direction:column; }
+      .tournament-grid, .how-grid { grid-template-columns:1fr; }
+      .tour-banner { min-height:92px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Sura Play home">
+        <span class="brand-mark">S</span><span>SURA PLAY</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#tournaments">Tournaments</a><a href="#how">How to Play</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:9px"><button class="secondary-btn" id="accountButton" type="button">Login / Sign up</button><a class="nav-cta" href="#tournaments">Explore Matches</a></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" id="home">
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> Community esports platform</div>
+          <h1>YOUR BATTLE.<br /><span>YOUR GLORY.</span></h1>
+          <p class="hero-copy">Find your squad, enter the arena and compete. Discover community-run Free Fire MAX tournaments on SURA PLAY.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#tournaments">Find a Tournament</a>
+            <a class="secondary-btn" href="#how">How it works</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Sura Play esports graphic">
+          <div class="art-logo"><strong>SURA <span>PLAY</span></strong><small>YOUR BATTLE. YOUR GLORY.</small></div>
+        </div>
+      </section>
+
+      <div class="stats" aria-label="Platform highlights">
+        <div class="stat"><strong>2 MODES</strong><span>Clash Squad & Battle Royale</span></div>
+        <div class="stat"><strong>ALL SKILL</strong><span>Play with your team</span></div>
+        <div class="stat"><strong>FAIR PLAY</strong><span>Clear rules and results</span></div>
+      </div>
+
+      <section id="tournaments">
+        <div class="section-head">
+          <div><div class="section-kicker">Choose your arena</div><h2>Featured Tournaments</h2><p class="section-sub">Demo events to preview the SURA PLAY experience.</p></div>
+        </div>
+        <div class="filters" role="group" aria-label="Filter tournaments">
+          <button class="filter active" data-filter="all">All Matches</button>
+          <button class="filter" data-filter="clash">Clash Squad</button>
+          <button class="filter" data-filter="br">Battle Royale</button>
+        </div>
+        <div class="tournament-grid" id="tournamentGrid">
+          <article class="tour-card" data-mode="clash">
+            <div class="tour-banner"><span class="mode-tag">CLASH SQUAD · 4v4</span><span class="status">● Open</span></div>
+            <div class="tour-body">
+              <h3>Red Zone Showdown</h3><p>Squad up and fight for the top spot.</p>
+              <div class="tour-meta"><div><span>Entry</span><strong>Free</strong></div><div><span>Format</span><strong>4 vs 4</strong></div></div>
+              <div class="tour-footer"><span class="slots">Demo · 8 teams</span><button class="join-btn" data-tournament="Red Zone Showdown">View details</button></div>
+            </div>
+          </article>
+          <article class="tour-card" data-mode="br">
+            <div class="tour-banner"><span class="mode-tag">BATTLE ROYALE · SQUAD</span><span class="status">● Open</span></div>
+            <div class="tour-body">
+              <h3>Last Squad Standing</h3><p>Survive, strategize and claim the win.</p>
+              <div class="tour-meta"><div><span>Entry</span><strong>Free</strong></div><div><span>Format</span><strong>Squad</strong></div></div>
+              <div class="tour-footer"><span class="slots">Demo · 12 teams</span><button class="join-btn" data-tournament="Last Squad Standing">View details</button></div>
+            </div>
+          </article>
+          <article class="tour-card" data-mode="clash">
+            <div class="tour-banner"><span class="mode-tag">CLASH SQUAD · 2v2</span><span class="status">● Open</span></div>
+            <div class="tour-body">
+              <h3>Duo Knockout</h3><p>Two players. One mission. No second chances.</p>
+              <div class="tour-meta"><div><span>Entry</span><strong>Free</strong></div><div><span>Format</span><strong>2 vs 2</strong></div></div>
+              <div class="tour-footer"><span class="slots">Demo · 16 teams</span><button class="join-btn" data-tournament="Duo Knockout">View details</button></div>
+            </div>
+          </article>
+        </div>
+        <div class="empty" id="emptyState">No tournaments in this category yet.</div>
+      </section>
+
+      <section id="how">
+        <div class="section-head"><div><div class="section-kicker">Getting started</div><h2>How to Play</h2><p class="section-sub">Three simple steps to join a community match.</p></div></div>
+        <div class="how-grid">
+          <div class="how-card"><div class="step-no">01</div><h3>Choose a match</h3><p>Browse the available mode and read the tournament rules.</p></div>
+          <div class="how-card"><div class="step-no">02</div><h3>Register your team</h3><p>Follow the organizer's registration instructions and confirm your slot.</p></div>
+          <div class="how-card"><div class="step-no">03</div><h3>Play fair</h3><p>Join the room when the organizer shares verified match details.</p></div>
+        </div>
+      </section>
+
+      <div class="notice"><strong>Step 2 setup:</strong> To activate real signup/login, create a Firebase project, enable Email/Password Authentication, create a Firestore database, paste your Firebase web config into the script, and publish the site on an HTTPS host. Until then, account buttons are a setup preview. <strong>Prototype notice:</strong> This is a front-end demo. Tournament cards and “View details” are sample content; registrations, accounts, payments, room details and results are not connected to a database yet. SURA PLAY is an independent community concept and is not affiliated with or endorsed by Garena. Free Fire is a trademark of its respective owner.</div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner"><span>© <span id="year"></span> SURA PLAY. All rights reserved.</span><span>YOUR BATTLE. YOUR GLORY.</span></div>
+  </footer>
+
+
+  <div class="modal-backdrop" id="accountBackdrop" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="modal">
+      <h3 id="accountTitle">Welcome to SURA PLAY</h3>
+      <p id="accountSubtitle">Create your player account to get started.</p>
+      <form id="accountForm">
+        <div id="signupFields">
+          <label for="accountName">Player name</label>
+          <input id="accountName" type="text" maxlength="40" placeholder="Your in-game or display name" autocomplete="name" />
+          <label for="accountUid">Free Fire UID</label>
+          <input id="accountUid" type="text" inputmode="numeric" maxlength="15" placeholder="Your numeric Free Fire UID" />
+        </div>
+        <label for="accountEmail">Email address</label>
+        <input id="accountEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+        <label for="accountPassword">Password</label>
+        <input id="accountPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="current-password" required />
+        <p id="accountMessage" role="status" aria-live="polite" style="min-height:18px;margin:10px 0 0;color:#ff8a90"></p>
+        <div class="modal-actions">
+          <button class="close-btn" id="accountClose" type="button">Close</button>
+          <button class="primary-btn" id="accountSubmit" type="submit">Create account</button>
+        </div>
+      </form>
+      <button id="accountSwitch" type="button" style="margin-top:14px;background:none;border:0;color:#ff777e;padding:0;font-size:13px">Already registered? Log in</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="profileBackdrop" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="modal">
+      <h3 id="profileTitle">Your player profile</h3>
+      <p id="profileEmail" style="word-break:break-word"></p>
+      <label for="profileName">Player name</label>
+      <input id="profileName" type="text" maxlength="40" placeholder="Your player name" />
+      <label for="profileUid">Free Fire UID</label>
+      <input id="profileUid" type="text" inputmode="numeric" maxlength="15" placeholder="Your numeric Free Fire UID" />
+      <p id="profileMessage" role="status" aria-live="polite" style="min-height:18px;margin:10px 0 0;color:#ff8a90"></p>
+      <div class="modal-actions">
+        <button class="close-btn" id="logoutButton" type="button">Log out</button>
+        <button class="primary-btn" id="saveProfile" type="button">Save profile</button>
+      </div>
+      <button class="close-btn" id="profileClose" type="button" style="width:100%;margin-top:9px">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Tournament details</h3>
+      <p id="modalDescription">This is a sample tournament card for the homepage preview.</p>
+      <label for="playerName">Player / team name (demo only)</label>
+      <input id="playerName" type="text" maxlength="40" placeholder="Enter your player or team name" />
+      <div class="modal-actions">
+        <button class="close-btn" id="closeModal" type="button">Close</button>
+        <button class="primary-btn" id="demoRegister" type="button">Preview registration</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    // STEP 2: Add your Firebase Web App config below before testing real accounts.
+    // Firebase Console > Project settings > Your apps > SDK setup and configuration.
+    const firebaseConfig = {
+      apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+      authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "PASTE_YOUR_PROJECT_ID",
+      storageBucket: "PASTE_YOUR_PROJECT_ID.firebasestorage.app",
+      messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
+      appId: "PASTE_YOUR_FIREBASE_APP_ID"
+    };
+
+    const firebaseReady = Object.values(firebaseConfig).every(value =>
+      typeof value === "string" &&
+      value.length > 0 &&
+      !value.startsWith("PASTE_")
+    );
+
+    const filterButtons = document.querySelectorAll(".filter");
+    const cards = document.querySelectorAll(".tour-card");
+    const emptyState = document.getElementById("emptyState");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDescription = document.getElementById("modalDescription");
+    const playerName = document.getElementById("playerName");
+    const toast = document.getElementById("toast");
+    let selectedTournament = "";
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let accountMode = "signup";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    // Tournament filters.
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const show = filter === "all" || card.dataset.mode === filter;
+          card.hidden = !show;
+          if (show) visibleCount++;
+        });
+        emptyState.style.display = visibleCount ? "none" : "block";
+      });
+    });
+
+    // Demo tournament detail modal. This does not submit a real match registration.
+    document.querySelectorAll(".join-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedTournament = button.dataset.tournament;
+        modalTitle.textContent = selectedTournament;
+        modalDescription.textContent = "Sample event only. Real tournament registration will be connected in a later step.";
+        playerName.value = "";
+        modalBackdrop.classList.add("show");
+        playerName.focus();
+      });
+    });
+    function closeTournamentModal() { modalBackdrop.classList.remove("show"); }
+    document.getElementById("closeModal").addEventListener("click", closeTournamentModal);
+    modalBackdrop.addEventListener("click", event => {
+      if (event.target === modalBackdrop) closeTournamentModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeTournamentModal();
+        closeAccountModal();
+        closeProfileModal();
+      }
+    });
+    document.getElementById("demoRegister").addEventListener("click", () => {
+      const name = playerName.value.trim();
+      if (!name) {
+        showToast("Enter a player or team name for this preview.");
+        playerName.focus();
+        return;
+      }
+      closeTournamentModal();
+      showToast("Preview only: " + name + " selected " + selectedTournament + ". No registration was submitted.");
+    });
+
+    // Account and profile UI.
+    const accountBackdrop = document.getElementById("accountBackdrop");
+    const profileBackdrop = document.getElementById("profileBackdrop");
+    const accountButton = document.getElementById("accountButton");
+    const accountForm = document.getElementById("accountForm");
+    const accountMessage = document.getElementById("accountMessage");
+    const signupFields = document.getElementById("signupFields");
+    const accountSubmit = document.getElementById("accountSubmit");
+
+    function closeAccountModal() { accountBackdrop.classList.remove("show"); }
+    function closeProfileModal() { profileBackdrop.classList.remove("show"); }
+    document.getElementById("accountClose").addEventListener("click", closeAccountModal);
+    document.getElementById("profileClose").addEventListener("click", closeProfileModal);
+    accountBackdrop.addEventListener("click", e => { if (e.target === accountBackdrop) closeAccountModal(); });
+    profileBackdrop.addEventListener("click", e => { if (e.target === profileBackdrop) closeProfileModal(); });
+
+    function setAccountMode(mode) {
+      accountMode = mode;
+      const isSignup = mode === "signup";
+      document.getElementById("accountTitle").textContent = isSignup ? "Create your player account" : "Welcome back";
+      document.getElementById("accountSubtitle").textContent = isSignup
+        ? "Register with your email and Free Fire player details."
+        : "Log in to access your SURA PLAY player profile.";
+      signupFields.style.display = isSignup ? "block" : "none";
+      document.getElementById("accountName").required = isSignup;
+      document.getElementById("accountUid").required = isSignup;
+      document.getElementById("accountPassword").autocomplete = isSignup ? "new-password" : "current-password";
+      accountSubmit.textContent = isSignup ? "Create account" : "Log in";
+      document.getElementById("accountSwitch").textContent = isSignup
+        ? "Already registered? Log in"
+        : "New to SURA PLAY? Create an account";
+      accountMessage.textContent = "";
+    }
+
+    document.getElementById("accountSwitch").addEventListener("click", () => {
+      setAccountMode(accountMode === "signup" ? "login" : "signup");
+    });
+
+    accountButton.addEventListener("click", async () => {
+      if (currentUser) {
+        await openPlayerProfile();
+      } else {
+        setAccountMode("signup");
+        accountBackdrop.classList.add("show");
+      }
+    });
+
+    function validUid(uid) {
+      return /^[0-9]{6,15}$/.test(uid);
+    }
+
+    async function openPlayerProfile() {
+      if (!currentUser || !db) return;
+      const { doc, getDoc } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+      const ref = doc(db, "players", currentUser.uid);
+      const snap = await getDoc(ref);
+      const data = snap.exists() ? snap.data() : {};
+      document.getElementById("profileEmail").textContent = currentUser.email || "";
+      document.getElementById("profileName").value = data.playerName || currentUser.displayName || "";
+      document.getElementById("profileUid").value = data.ffUid || "";
+      document.getElementById("profileMessage").textContent = "";
+      profileBackdrop.classList.add("show");
+    }
+
+    document.getElementById("saveProfile").addEventListener("click", async () => {
+      if (!currentUser || !db) return;
+      const name = document.getElementById("profileName").value.trim();
+      const uid = document.getElementById("profileUid").value.trim();
+      const message = document.getElementById("profileMessage");
+      if (name.length < 2) { message.textContent = "Player name must be at least 2 characters."; return; }
+      if (!validUid(uid)) { message.textContent = "Enter a numeric UID between 6 and 15 digits."; return; }
+      try {
+        const { doc, setDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+        const { updateProfile } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+        await setDoc(doc(db, "players", currentUser.uid), {
+          playerName: name,
+          ffUid: uid,
+          email: currentUser.email,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        await updateProfile(currentUser, { displayName: name });
+        message.style.color = "#49d68b";
+        message.textContent = "Profile saved successfully.";
+        showToast("Player profile updated.");
+        accountButton.textContent = "My Profile";
+      } catch (error) {
+        message.style.color = "#ff8a90";
+        message.textContent = friendlyError(error);
+      }
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      if (!auth) return;
+      try {
+        const { signOut } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+        await signOut(auth);
+        closeProfileModal();
+        showToast("You have logged out.");
+      } catch (error) {
+        document.getElementById("profileMessage").textContent = friendlyError(error);
+      }
+    });
+
+    function friendlyError(error) {
+      const messages = {
+        "auth/email-already-in-use": "This email already has an account. Try logging in.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/weak-password": "Choose a stronger password with at least 6 characters.",
+        "auth/invalid-credential": "Email or password is incorrect.",
+        "auth/user-not-found": "No account found. Create an account first.",
+        "auth/network-request-failed": "Network problem. Check your internet and try again.",
+        "permission-denied": "Database access was denied. Check your Firestore security rules."
+      };
+      return messages[error.code] || error.message || "Something went wrong. Please try again.";
+    }
+
+    accountForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!firebaseReady || !auth || !db) {
+        accountMessage.textContent = "Firebase is not connected yet. Follow the Firebase setup steps below, add your project config, and reload this page.";
+        return;
+      }
+      const email = document.getElementById("accountEmail").value.trim();
+      const password = document.getElementById("accountPassword").value;
+      accountSubmit.disabled = true;
+      accountSubmit.textContent = "Please wait...";
+      accountMessage.textContent = "";
+      try {
+        const authSdk = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+        const storeSdk = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+        if (accountMode === "signup") {
+          const name = document.getElementById("accountName").value.trim();
+          const uid = document.getElementById("accountUid").value.trim();
+          if (name.length < 2) throw new Error("Player name must be at least 2 characters.");
+          if (!validUid(uid)) throw new Error("Enter a numeric Free Fire UID between 6 and 15 digits.");
+          const result = await authSdk.createUserWithEmailAndPassword(auth, email, password);
+          await authSdk.updateProfile(result.user, { displayName: name });
+          await storeSdk.setDoc(storeSdk.doc(db, "players", result.user.uid), {
+            playerName: name,
+            ffUid: uid,
+            email: email,
+            createdAt: storeSdk.serverTimestamp(),
+            updatedAt: storeSdk.serverTimestamp()
+          });
+          closeAccountModal();
+          showToast("Welcome to SURA PLAY, " + name + "!");
+        } else {
+          await authSdk.signInWithEmailAndPassword(auth, email, password);
+          closeAccountModal();
+          showToast("Login successful. Welcome back!");
+        }
+      } catch (error) {
+        accountMessage.textContent = friendlyError(error);
+      } finally {
+        accountSubmit.disabled = false;
+        accountSubmit.textContent = accountMode === "signup" ? "Create account" : "Log in";
+      }
+    });
+
+    // Initialize Firebase only when a real project config has been entered.
+    if (firebaseReady) {
+      try {
+        const appSdk = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+        const authSdk = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+        const storeSdk = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+        const app = appSdk.initializeApp(firebaseConfig);
+        auth = authSdk.getAuth(app);
+        db = storeSdk.getFirestore(app);
+        authSdk.onAuthStateChanged(auth, user => {
+          currentUser = user;
+          accountButton.textContent = user ? "My Profile" : "Login / Sign up";
+        });
+      } catch (error) {
+        console.error("Firebase initialization failed:", error);
+        accountMessage.textContent = "Firebase setup error. Check the project configuration.";
+      }
+    }
+  </script>
+</body>
+</html>
